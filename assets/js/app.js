@@ -23,3 +23,77 @@ $("#noteForm").addEventListener("submit",e=>{if(e.submitter?.id==="saveNote"){e.
 $("#librarySearch").addEventListener("input",e=>{$$(".resource-item").forEach(item=>item.style.display=item.textContent.toLowerCase().includes(e.target.value.toLowerCase())?"flex":"none");});
 $$("[data-study]").forEach(b=>b.addEventListener("click",()=>{const names={revision:"Revision note",flashcards:"Flashcards",quiz:"Knowledge check"};showView("library");openNote(names[b.dataset.study]);}));
 renderNotes();
+/* ===== YAVOX CINEMATIC INTRO ===== */
+
+(() => {
+  const portal = document.getElementById("introPortal");
+  const enter = document.getElementById("enterPortal");
+
+  if (!portal || !enter) return;
+
+  const letters = portal.querySelectorAll(".portal-word span");
+  const subtitle = portal.querySelector(".portal-subtitle");
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (reducedMotion) {
+    letters.forEach(letter => {
+      letter.style.opacity = "1";
+      letter.style.transform = "none";
+    });
+    subtitle.style.opacity = "1";
+    enter.style.opacity = "1";
+  } else if (window.gsap) {
+    gsap.to(letters, {
+      opacity: 1,
+      y: 0,
+      rotateX: 0,
+      duration: 1.25,
+      stagger: 0.13,
+      ease: "power4.out",
+      delay: 0.35
+    });
+
+    gsap.to(subtitle, {
+      opacity: 1,
+      y: 0,
+      duration: 1,
+      delay: 1.25,
+      ease: "power3.out"
+    });
+
+    gsap.to(enter, {
+      opacity: 1,
+      duration: .8,
+      delay: 1.65
+    });
+  } else {
+    letters.forEach(letter => {
+      letter.style.opacity = "1";
+      letter.style.transform = "none";
+    });
+    subtitle.style.opacity = "1";
+    enter.style.opacity = "1";
+  }
+
+  portal.addEventListener("pointermove", event => {
+    if (reducedMotion) return;
+
+    const x = (event.clientX / window.innerWidth - .5) * 2;
+    const y = (event.clientY / window.innerHeight - .5) * 2;
+
+    letters.forEach((letter, index) => {
+      letter.style.translate =
+        `${x * (index + 1) * 1.1}px ${y * 2}px`;
+    });
+  });
+
+  enter.addEventListener("click", () => {
+    portal.classList.add("portal-exit");
+
+    setTimeout(() => {
+      portal.remove();
+    }, 950);
+  });
+})();
