@@ -378,6 +378,191 @@ renderNotes();
   });
 })();
 
+/* ==========================================
+   YAVOX — AETHER MOTION ENGINE
+========================================== */
+
+(() => {
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (reducedMotion) return;
+
+  const gsap = window.gsap;
+
+  if (!gsap) return;
+
+  gsap.config({
+    nullTargetWarn: false
+  });
+
+  /* INITIAL WORKSPACE REVEAL */
+
+  const revealTargets = [
+    ".eyebrow",
+    ".welcome-block",
+    ".assistant-intro",
+    ".suggestion",
+    ".composer",
+    ".disclaimer",
+    ".context-card"
+  ];
+
+  const introButton = document.getElementById("enterPortal");
+
+  if (introButton) {
+    introButton.addEventListener("click", () => {
+      gsap.fromTo(
+        revealTargets.flatMap(selector =>
+          gsap.utils.toArray(selector)
+        ),
+        {
+          opacity: 0,
+          y: 22
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration: .85,
+          stagger: .075,
+          ease: "power3.out",
+          delay: .25,
+          clearProps: "transform"
+        }
+      );
+    });
+  }
+
+  /* VIEW TRANSITIONS */
+
+  const originalShowView = window.showView;
+
+  document.querySelectorAll(".nav-item, [data-view-link]").forEach(button => {
+    button.addEventListener("click", () => {
+      const activeView = document.querySelector(".active-view");
+
+      if (!activeView) return;
+
+      gsap.fromTo(
+        activeView,
+        { opacity: 0, y: 12 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: .5,
+          ease: "power3.out"
+        }
+      );
+    });
+  });
+
+  /* POINTER DEPTH ON GLASS CARDS */
+
+  const cards = document.querySelectorAll(
+    ".context-card, .suggestion, .study-card"
+  );
+
+  cards.forEach(card => {
+    card.addEventListener("pointermove", event => {
+      if (event.pointerType !== "mouse") return;
+
+      const rect = card.getBoundingClientRect();
+
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+
+      card.style.transform =
+        `perspective(900px) rotateX(${-y * 2.5}deg) rotateY(${x * 2.5}deg) translateY(-3px)`;
+    });
+
+    card.addEventListener("pointerleave", () => {
+      card.style.transform = "";
+    });
+  });
+
+  /* BUTTON PRESS FEEDBACK */
+
+  document.querySelectorAll(
+    "button:not(.portal-enter)"
+  ).forEach(button => {
+    button.addEventListener("pointerdown", () => {
+      if (button.disabled) return;
+
+      gsap.to(button, {
+        scale: .97,
+        duration: .12,
+        ease: "power2.out"
+      });
+    });
+
+    button.addEventListener("pointerup", () => {
+      gsap.to(button, {
+        scale: 1,
+        duration: .25,
+        ease: "back.out(2)"
+      });
+    });
+
+    button.addEventListener("pointerleave", () => {
+      gsap.to(button, {
+        scale: 1,
+        duration: .2
+      });
+    });
+  });
+
+  /* NEW CHAT ANIMATION */
+
+  const newChat = document.getElementById("newChat");
+
+  newChat?.addEventListener("click", () => {
+    gsap.fromTo(
+      ".assistant-intro",
+      { opacity: 0, y: 15 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: .55,
+        ease: "power3.out"
+      }
+    );
+  });
+
+  /* SMOOTH MESSAGE APPEARANCE */
+
+  const chatThread = document.getElementById("chatThread");
+
+  if (chatThread) {
+    const observer = new MutationObserver(records => {
+      records.forEach(record => {
+        record.addedNodes.forEach(node => {
+          if (
+            node.nodeType === 1 &&
+            node.classList.contains("chat-message")
+          ) {
+            gsap.fromTo(
+              node,
+              { opacity: 0, y: 16, filter: "blur(5px)" },
+              {
+                opacity: 1,
+                y: 0,
+                filter: "blur(0px)",
+                duration: .55,
+                ease: "power3.out"
+              }
+            );
+          }
+        });
+      });
+    });
+
+    observer.observe(chatThread, {
+      childList: true
+    });
+  }
+
+})();
 
 
 
