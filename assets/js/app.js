@@ -10,7 +10,9 @@ $("#mobileMenu").addEventListener("click",()=>$("#sidebar").classList.toggle("op
 $("#newChat").addEventListener("click",()=>{showView("workspace");$("#chatThread").innerHTML='<div class="assistant-intro"><div class="assistant-symbol">Y</div><div><b>YAVOX Assistant</b><span>What would you like to work on?</span></div></div>';$("#promptInput").focus();});
 $("#refreshSpace").addEventListener("click",e=>{e.currentTarget.textContent="Up to date";setTimeout(()=>e.currentTarget.textContent="Refresh",1200);});
 function addMessage(role,text){const el=document.createElement("div");el.className="chat-message";const heading=document.createElement("div");heading.className="role";heading.textContent=role;const p=document.createElement("p");p.textContent=text;el.append(heading,p);$("#chatThread").append(el);el.scrollIntoView({behavior:"smooth",block:"nearest"});}
-function sendPrompt(value){const prompt=value.trim();if(!prompt)return;addMessage("YOU",prompt);addMessage("YAVOX PREVIEW","Your message is captured in this interface, but live AI responses are not connected yet. Configure an AI provider in the backend before enabling this feature.");$("#promptInput").value="";}
+function sendPrompt(value) {
+  const prompt=value.trim();if(!prompt)return;addMessage("YOU",prompt);addMessage("YAVOX PREVIEW","Your message is captured in this interface, but live AI responses are not connected yet. Configure an AI provider in the backend before enabling this feature.");$("#promptInput").value="";
+}
 $("#chatForm").addEventListener("submit",e=>{e.preventDefault();sendPrompt($("#promptInput").value);});
 $("#promptInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#chatForm").requestSubmit();}});
 $$(".suggestion").forEach(b=>b.addEventListener("click",()=>{showView("workspace");$("#promptInput").value=b.dataset.prompt;$("#promptInput").focus();}));
