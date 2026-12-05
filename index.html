@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111110">
+  <meta name="description" content="YAVOX — a focused AI workspace for thinking, learning and building.">
+  <title>YAVOX — AI Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="YAVOX home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 30" fill="none"><path d="M22 24C16 17 10 12 2 8c7 1 13 4 18 9C16 10 11 5 6 2c8 3 14 8 18 15C28 10 34 5 42 2c-5 3-10 8-14 15 5-5 11-8 14-9-8 4-14 9-20 16Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><path d="M22 23V7" stroke="currentColor" stroke-width="1.2"/></svg>
+        </span>
+        <span>YAVOX</span>
+      </a>
+      <button class="new-chat" id="newChat"><span>＋</span> New conversation</button>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="workspace"><span class="nav-icon">◫</span> AI Workspace</button>
+        <button class="nav-item" data-view="library"><span class="nav-icon">▤</span> Knowledge Library</button>
+        <button class="nav-item" data-view="study"><span class="nav-icon">⌁</span> Study Studio</button>
+      </nav>
+      <div class="side-label recent-label">RECENT</div>
+      <div class="recent-list" id="recentList"><button class="recent-item">Getting started with YAVOX</button></div>
+      <div class="sidebar-bottom">
+        <div class="plan-card"><div class="plan-top"><span class="status-dot"></span> Workspace preview</div><p>Your personal space for ideas, documents and learning.</p></div>
+        <button class="profile-button"><span class="avatar">Y</span><span><b>Yashwanth</b><small>Personal workspace</small></span><span class="more">···</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumbs"><span>YAVOX</span><i>/</i><b id="crumbCurrent">AI Workspace</b></div>
+        <div class="top-actions"><span class="top-status"><span class="status-dot"></span> Preview environment</span><button class="icon-button" aria-label="Settings" id="settingsBtn">⚙</button></div>
+      </header>
+
+      <section class="view active-view" id="workspaceView">
+        <div class="workspace-layout">
+          <div class="conversation-column">
+            <div class="eyebrow">YOUR THINKING SPACE <span>·</span> 01</div>
+            <div class="welcome-block">
+              <h1>Good work starts<br><em>with a clear thought.</em></h1>
+              <p>Bring your questions, notes and ideas into one focused workspace.</p>
+            </div>
+            <div class="chat-thread" id="chatThread">
+              <div class="assistant-intro">
+                <div class="assistant-symbol">Y</div>
+                <div><b>YAVOX Assistant</b><span>Here to help you think things through.</span></div>
+              </div>
+              <div class="suggestion-grid">
+                <button class="suggestion" data-prompt="Help me understand a difficult topic step by step."><span>01</span><b>Understand a topic</b><small>Break a complex idea into clear steps</small><i>↗</i></button>
+                <button class="suggestion" data-prompt="Help me organise my project into a practical plan."><span>02</span><b>Plan a project</b><small>Turn an idea into an organised plan</small><i>↗</i></button>
+                <button class="suggestion" data-prompt="Help me summarise notes into key points."><span>03</span><b>Work with notes</b><small>Find the important points quickly</small><i>↗</i></button>
+                <button class="suggestion" data-prompt="Help me brainstorm fresh ideas for a project."><span>04</span><b>Explore an idea</b><small>Think through possibilities and options</small><i>↗</i></button>
+              </div>
+            </div>
+            <form class="composer" id="chatForm">
+              <textarea id="promptInput" rows="1" placeholder="Ask YAVOX anything…" aria-label="Message YAVOX"></textarea>
+              <div class="composer-footer"><span><kbd>Enter</kbd> to send <span class="muted">·</span> <kbd>Shift + Enter</kbd> for a new line</span><button class="send-button" type="submit" aria-label="Send message">↑</button></div>
+            </form>
+            <p class="disclaimer">YAVOX preview · Connect an AI provider in the backend to enable live responses.</p>
+          </div>
+          <aside class="context-column">
+            <div class="context-head"><span>YOUR SPACE</span><button class="text-button" id="refreshSpace">Refresh</button></div>
+            <div class="context-card">
+              <div class="card-kicker">CONTINUE YOUR WORK</div>
+              <div class="empty-illustration"><span>✳</span></div>
+              <h3>A space for what matters.</h3>
+              <p>Your conversations and saved knowledge will appear here as you work.</p>
+            </div>
+            <div class="context-card compact-card">
+              <div class="card-kicker">QUICK ACCESS</div>
+              <button class="quick-link" data-view-link="library"><span class="quick-icon">▤</span><span><b>Knowledge Library</b><small>Organise your references</small></span><i>↗</i></button>
+              <button class="quick-link" data-view-link="study"><span class="quick-icon">⌁</span><span><b>Study Studio</b><small>Build a better study flow</small></span><i>↗</i></button>
+            </div>
+            <div class="quiet-note"><span>✦</span> Thoughtfully designed for focused work.</div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view secondary-view" id="libraryView">
+        <div class="page-heading"><div class="eyebrow">YOUR KNOWLEDGE <span>·</span> 02</div><h1>Knowledge Library</h1><p>A home for the material you want to keep close.</p></div>
+        <div class="library-toolbar"><div class="search-box">⌕ <input id="librarySearch" placeholder="Search your library" aria-label="Search library"></div><button class="outline-button" id="addResource">＋ Add a resource</button></div>
+        <div class="library-empty" id="libraryEmpty"><div class="empty-file">▤</div><h2>Your library is ready.</h2><p>Add a note or reference to start building your personal knowledge base.</p><button class="dark-button" id="createNote">Create a note <span>＋</span></button></div>
+        <div class="resource-list" id="resourceList"></div>
+      </section>
+
+      <section class="view secondary-view" id="studyView">
+        <div class="page-heading"><div class="eyebrow">LEARNING, YOUR WAY <span>·</span> 03</div><h1>Study Studio</h1><p>Turn what you're learning into a clear, repeatable practice.</p></div>
+        <div class="study-grid">
+          <article class="study-card"><span class="study-number">01 / REVIEW</span><div class="study-art">▤</div><h2>Quick revision</h2><p>Collect the key ideas from a topic and review them in one place.</p><button class="inline-action" data-study="revision">Start a revision note <span>→</span></button></article>
+          <article class="study-card"><span class="study-number">02 / RECALL</span><div class="study-art">◈</div><h2>Flashcards</h2><p>Create question-and-answer cards to practise active recall.</p><button class="inline-action" data-study="flashcards">Create flashcards <span>→</span></button></article>
+          <article class="study-card"><span class="study-number">03 / CHECK</span><div class="study-art">✓</div><h2>Knowledge check</h2><p>Write practice questions to check what you understand.</p><button class="inline-action" data-study="quiz">Build a quiz <span>→</span></button></article>
+        </div>
+        <div class="study-note"><b>Study Studio is a starting point.</b><span>AI-powered generation and saved study sets will be connected in a later backend integration.</span></div>
+      </section>
+
+      <section class="view secondary-view" id="settingsView">
+        <div class="page-heading"><div class="eyebrow">PREFERENCES <span>·</span> 04</div><h1>Workspace settings</h1><p>Basic preferences for this YAVOX preview.</p></div>
+        <div class="settings-panel"><div><b>Appearance</b><span>Dark editorial theme</span></div><div><b>Workspace</b><span>Personal workspace</span></div><div><b>AI connection</b><span class="warning-text">Not configured — see backend/.env.example</span></div></div>
+      </section>
+    </main>
+  </div>
+  <dialog id="noteDialog" class="note-dialog"><form method="dialog" id="noteForm"><div class="dialog-head"><div><span class="eyebrow">KNOWLEDGE LIBRARY</span><h2>New note</h2></div><button class="close-dialog" aria-label="Close">×</button></div><label for="noteTitle">Title</label><input id="noteTitle" required maxlength="90" placeholder="Give your note a title"><label for="noteBody">Your note</label><textarea id="noteBody" rows="7" placeholder="Write down the ideas worth keeping…"></textarea><div class="dialog-actions"><button class="outline-button" value="cancel">Cancel</button><button class="dark-button" id="saveNote" value="default">Save note</button></div></form></dialog>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
